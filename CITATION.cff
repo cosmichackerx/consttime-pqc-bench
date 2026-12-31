@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or dataset, please cite it as below."
+title: "ConstTime-PQC-Bench: Empirical Evaluation of Compiler-Amplified Timing Side-Channel Drift in LLM-Generated Post-Quantum C Code"
+authors:
+  - alias: cosmichackerx
+    given-names: Muhammad
+    family-names: Arslan
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-12-31
+repository-code: "https://github.com/cosmichackerx/consttime-pqc-bench"
+keywords:
+  - post-quantum-cryptography
+  - constant-time
+  - side-channel
+  - dudect
+  - llm-security
+  - compiler-optimization
+  - ml-kem
+  - ml-dsa
