@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.out
+*.aux
+*.log
+*.bbl
+*.blg
+*.synctex.gz
+.DS_Store
+.venv/
+venv/
+consttime_bundle.py
