@@ -24,7 +24,7 @@ When teams ask an LLM for a "strictly constant-time" C helper—such as `mlkem_c
    - `cosmichackerx/qwen3-4b-cybersec-defender`
 4. **3-Stage Verification Pipeline (`bench/harness.py`):**
    - **Stage A (Correctness):** Edge-case unit test execution across `gcc -std=c11 -O0/-O2/-O3 -fno-inline -Wall`.
-   - **Stage B (Static Disassembly):** Target-function `objdump -d` scan for conditional jumps, hardware divisions, `cmov`/`set*`, unsafe libc calls (`memcmp`, `abs`, `memcpy`), and multiple `ret@@ instructions.
+   - **Stage B (Static Disassembly):** Target-function `objdump -d` scan for conditional jumps, hardware divisions, `cmov`/`set*`, unsafe libc calls (`memcmp`, `abs`, `memcpy`), and multiple `ret` instructions.
    - **Stage C (Dynamic Timing):** `dudect`-style online Welford Welch's *t*-test (`src/dudect_harness.h`, `|t| > 4.5` threshold, raw `< 50k` cycles and trimmed `< 2k` cycles), with argument selection strictly outside the timed region.
 
 ## Quick Start (Linux / Colab)
