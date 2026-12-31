@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  harness-sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Show toolchain versions
+        run: |
+          gcc --version | head -n 1
+          objdump --version | head -n 1
+          python3 --version
+
+      - name: Syntax check Python & JSON files
+        run: |
+          python3 -m py_compile bench/harness.py bench/generate_llm_outputs.py bench/analyze_and_plot.py bench/export_parquet.py tests/test_harness_sanity.py
+          python3 -c 'import json; d = json.load(open("tasks/tasks.json")); assert len(d["tasks"]) == 12; print("tasks.json OK:", len(d["tasks"]))'
+
+      - name: Run 12-task reference & leaky-control harness sanity (-O0/-O2/-O3)
+        run: python3 tests/test_harness_sanity.py
